@@ -73,3 +73,13 @@ Los casos N = 2 y N = 100 son propios. N = 2 es borde porque es el menor N valid
 
 - Temporal: O(N * sqrt(N)). El ciclo externo recorre p hasta N, o sea O(N) vueltas. Por cada p se revisan dos numeros con un ciclo interno que llega hasta la raiz cuadrada, o sea O(sqrt(N)) por numero. El continue de los pares y el break cuando encuentra un divisor ayudan en la practica, pero en el peor caso (cuando los numeros son primos) el ciclo interno llega hasta la raiz. Por eso el costo queda O(N * sqrt(N)).
 - Espacial: O(1). Se usan siempre las mismas variables (N, operaciones, parejas, salida, p, n, esPrimo, raiz, raizQ, d). El string de salida crece con las parejas, pero no es memoria auxiliar del algoritmo.
+
+## Mediciones
+
+| N | Operaciones |
+| --- | --- |
+| 100 | 261 |
+| 1.000 | 5.904 |
+| 10.000 | 131.324 |
+
+Al multiplicar N por 10 las operaciones crecen mas o menos 22 veces, bastante mas que 10. Eso muestra que el costo no es lineal y es coherente con O(N * sqrt(N)); el continue de los pares y el break de los divisores bajan la constante en la practica.
